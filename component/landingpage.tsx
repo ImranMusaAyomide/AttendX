@@ -87,7 +87,7 @@ export default function LandingPage() {
           </div>
           <div className="hidden items-center gap-3 md:flex">
             <button className="rounded-lg px-4 py-2 text-sm font-semibold text-[#10213d]">Log in</button>
-            <button className="rounded-lg bg-[#176ee9] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-200">Get Started</button>
+            <Link href="/onboarding" className="rounded-lg bg-[#176ee9] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-200">Get Started</Link>
           </div>
           <button aria-label="Toggle menu" onClick={() => setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 bg-white md:hidden">
             <span className="text-xl">{menuOpen ? "×" : "☰"}</span>
@@ -95,7 +95,7 @@ export default function LandingPage() {
         </nav>
         {menuOpen && <div className="mx-5 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xl md:hidden">
           <Link href="/how-it-works" onClick={() => setMenuOpen(false)}>How It Works</Link><Link href="/features" onClick={() => setMenuOpen(false)}>Features</Link><Link href="/institutions" onClick={() => setMenuOpen(false)}>Institutions</Link>
-          <button className="rounded-lg bg-[#176ee9] py-3 font-semibold text-white">Get Started</button>
+          <Link href="/onboarding" onClick={() => setMenuOpen(false)} className="rounded-lg bg-[#176ee9] py-3 text-center font-semibold text-white">Get Started</Link>
         </div>}
       </header>
 
@@ -112,7 +112,7 @@ export default function LandingPage() {
               Say goodbye to paper registers. AttendlX helps educational institutions manage student attendance through a QR-powered, secure process with real-time verification and reports.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row md:justify-start">
-              <button className="rounded-lg bg-[#176ee9] px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_24px_rgba(23,110,233,.18)]">Get Started →</button>
+              <Link href="/onboarding" className="rounded-lg bg-[#176ee9] px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_24px_rgba(23,110,233,.18)]">Get Started →</Link>
               <Link href="/how-it-works" className="rounded-lg border border-slate-200 bg-white px-6 py-3.5 text-center text-sm font-bold text-[#10213d]">⊙ See How It Works</Link>
             </div>
             <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-slate-500 md:justify-start">
@@ -170,7 +170,7 @@ export default function LandingPage() {
         <div className="rounded-2xl bg-[#f7f9fc] p-5 shadow-sm sm:p-7"><div className="flex items-start justify-between"><div><p className="text-xs font-bold">Faculty of Science</p><p className="mt-1 text-[9px] text-slate-400">Computer Science department</p></div><span className="rounded-full bg-blue-50 px-3 py-1.5 text-[9px] font-bold text-[#176ee9]">Sample data</span></div><div className="mt-6 grid grid-cols-3 gap-3">{[["Courses","48"],["Students","1,204"],["Avg. attendance","86%"]].map(([l,v]) => <div key={l} className="rounded-lg bg-white p-3"><p className="text-[9px] text-slate-400">{l}</p><p className="mt-2 text-xl font-bold">{v}</p></div>)}</div><div className="mt-5 rounded-lg bg-white p-4"><p className="text-[10px] font-bold">By department</p><div className="mt-4 space-y-3">{[["Computer Science","91"],["Mathematics","84"],["Physics","75"],["Microbiology","88"],["Chemistry","82"]].map(([n,v]) => <div key={n}><div className="mb-1 flex justify-between text-[8px]"><span>{n}</span><b>{v}%</b></div><div className="h-1.5 rounded-full bg-slate-100"><div className="h-full rounded-full bg-[#176ee9]" style={{width:`${v}%`}}/></div></div>)}</div></div></div>
       </div></section>
 
-      <section className="px-5 pb-20 md:px-8"><div className="mx-auto max-w-[1180px] rounded-2xl bg-[#18345e] px-5 py-14 text-center text-white md:py-16"><p className="text-[10px] font-bold text-blue-300">✦ Get started today</p><h2 className="mt-4 text-3xl font-bold md:text-[40px]">Ready to retire the paper register?</h2><p className="mt-3 text-sm text-slate-300">Create your student attendance monitor, or talk to us about bringing AttendlX to your institution.</p><div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row"><button className="rounded-lg bg-white px-6 py-3 text-sm font-bold text-[#18345e]">Get Started →</button><button className="rounded-lg border border-white/30 px-6 py-3 text-sm font-bold">Bring AttendlX to my institution</button></div></div></section>
+      <section className="px-5 pb-20 md:px-8"><div className="mx-auto max-w-[1180px] rounded-2xl bg-[#18345e] px-5 py-14 text-center text-white md:py-16"><p className="text-[10px] font-bold text-blue-300">✦ Get started today</p><h2 className="mt-4 text-3xl font-bold md:text-[40px]">Ready to retire the paper register?</h2><p className="mt-3 text-sm text-slate-300">Create your student attendance monitor, or talk to us about bringing AttendlX to your institution.</p><div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/onboarding" className="rounded-lg bg-white px-6 py-3 text-sm font-bold text-[#18345e]">Get Started →</Link><button className="rounded-lg border border-white/30 px-6 py-3 text-sm font-bold">Bring AttendlX to my institution</button></div></div></section>
 
       <footer className="bg-[#0d1b35] px-5 py-12 text-slate-300 md:px-8"><div className="mx-auto grid max-w-[1180px] gap-10 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr]"><div><Logo light/><p className="mt-5 max-w-[260px] text-xs leading-5">Smarter attendance. Verified presence. Built for institutions that take data seriously.</p></div>{[["Product","How It Works","Features","For institutions"],["About","Student sign up","Log in","Lecturer access"],["Company","About AttendlX","Privacy policy","Terms"]].map(([title,...links]) => <div key={title}><h3 className="text-xs font-bold text-white">{title}</h3><div className="mt-4 space-y-3">{links.map(l => <p key={l} className="text-xs text-slate-400">{l}</p>)}</div></div>)}</div><div className="mx-auto mt-10 flex max-w-[1180px] flex-col gap-2 border-t border-white/10 pt-6 text-[10px] text-slate-500 sm:flex-row sm:justify-between"><p>© 2026 AttendX. All rights reserved.</p><p>Built for campuses. Trust in every check-in.</p></div></footer>
     </main>
